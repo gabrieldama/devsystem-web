@@ -1,54 +1,64 @@
-import { useState } from 'react'
+import { useState } from "react"
 import "../Styles/Login.scss"
-import axios from 'axios'
-import { toast, ToastContainer } from 'react-toastify'
+import axios from "axios";
+import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css"
 
 export default function Login() {
-    const [email, setEmail] = useState('')
-    const [senha, setSenha] = useState('')
+    const [email, setEmail] = useState("")
+    const [senha, setSenha] = useState("")
 
-    async function loginForm(event) {
-        event.preventDefault()
+    async function loginForm(event){
+        event.preventDefault();
 
-        // Busca a lista de usuários cadastrados na API
-        const resposta = await axios.get('http://localhost:3000/users')
+        //buscar a lista de usuarios cadastrados na api
+        const resposta = await axios.get("http://localhost:3000/users");
 
-        // Procura na lista de usuários, aquele que possui o email e senha
+        console.log(resposta)
+
+        //procura na lista de usuarios, aquele que possui o email e senha
         const usuario = resposta.data.find((user) => {
-            return user.email === email && user.senha === senha
-        });
+            return user.email === email && user.senha === senha;
+        })
 
-        if (usuario) {
-           // alert('Login realizado com sucesso!')
-           toast.success('Login realizado com sucesso!');
-            sessionStorage.setItem('logado', 'true')
-            window.location.href = '/home-logado'
-        } else {
-            toast.error('Email ou senha incorretos!')
+        if(usuario){
+            toast.success("Login realizado com suceso")
+
+            sessionStorage.setItem("logado", "true")
+            window.location.href = "/homeLogado"
+        } else{
+            toast.error("usuario ou senha incorreto")
         }
     }
 
   return (
-    <main className='container login'>
-        <section className='login-card'>
+    <main className="container login">
+        <section className="login-card">
             <h1>Login</h1>
 
-            <form onSubmit={loginForm }>
-                <article className='form-control'>
+
+            <form onSubmit={loginForm}>
+                <article className="form-control">
                     <label htmlFor="email">E-mail</label>
-                    <input type="text" id="email" placeholder='Digite seu E-mail' value={email} onChange={(e) => setEmail(e.target.value)}/>
+                    <input type="email" id="email" placeholder="Digite seu e-mail"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
                 </article>
 
-                <article className='form-control'>
-                    <label htmlFor='senha'>Senha</label>
-                    <input type="password" id="senha" placeholder='Digite sua senha' value={senha} onChange={(e) => setSenha(e.target.value)}/>
+                <article className="form-control">
+                    <label htmlFor="senha">Senha</label>
+                    <input type="password" id="senha" placeholder="Digite sua senha"
+                        value={senha}
+                        onChange={(e) => setSenha(e.target.value)}
+                    />
                 </article>
+                <button className="button-primary" type="submit">Entrar</button>
 
-                <button className='button-primary' type='submit'>Entrar</button>
-                <ToastContainer />
+                <ToastContainer/>
             </form>
 
+            
         </section>
     </main>
   )

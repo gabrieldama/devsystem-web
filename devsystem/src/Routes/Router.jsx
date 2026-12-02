@@ -1,21 +1,39 @@
-import React from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import Sobre from '../Pages/Sobre'
-import Login from '../Pages/Login'
-import Navbar from '../Components/Navbar'
-import HomeLogado from '../Pages/HomeLogado'
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+
+import { Login, Sobre, Pessoas, HomeLogado } from "../Pages";
+import { Navbar, RouterLogic } from "../Components";
+// import Navbar from "../Components/Navbar";
+// import RouterLogic from "../Components/RouterLogic";
+import { useAuth } from "../Context/AuthContext";
 
 export default function Router() {
+  const { logado } = useAuth();
 
-    const logado = sessionStorage.getItem('logado')
-    return (
-        <BrowserRouter>
-            <Navbar/>
-            <Routes>
-                <Route path="/" element={logado === "true" ? <HomeLogado/> : <Login/>} />
-                <Route path="/sobre" element={<Sobre/>}/>
-                <Route path="/home-logado" element={logado === "true" ? <HomeLogado/> : <Navigate to="/" />} />
-            </Routes>
-        </BrowserRouter>
-    )
+  return (
+    <BrowserRouter>
+      <Navbar />
+
+      <Routes>
+        <Route
+        path="/"
+        element={
+          logado
+          ? <Navigate to="/homeLogado" />
+          : <Login/> 
+        } 
+        
+      />
+
+        <Route path="/sobre" element={<Sobre />} />
+
+        <Route element={<RouterLogic />}>
+          <Route path="/homeLogado" element={<HomeLogado />} />
+          <Route path="/pessoas" element={<Pessoas />} />
+        </Route>
+
+        {/* Redireciona rotas inexistentes para pagina inicial */}
+        <Route path="*" element={<Navigate to="/homeLogado" replace/>}/>
+      </Routes>
+    </BrowserRouter>
+  );
 }
